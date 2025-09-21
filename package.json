@@ -1,0 +1,17 @@
+{
+  "name": "cybersecpro",
+  "version": "1.0.0",
+  "description": "CyberSecPro Vulnerability Analysis Dashboard",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "echo 'No automated tests configured'"
+  },
+  "keywords": [
+    "security",
+    "dashboard",
+    "vulnerability",
+    "monitoring"
+  ],
+  "author": "",
+  "license": "MIT"
+}
