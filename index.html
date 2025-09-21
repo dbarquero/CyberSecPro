@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberSec Pro | Análisis de Vulnerabilidades</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">🛡️</div>
+          <div>
+            <h1>CyberSec Pro</h1>
+            <p>Sistema de Monitoreo de Seguridad Multi-Plataforma</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-target="dashboard">
+            <span>Dashboard</span>
+            <small>Resumen</small>
+          </button>
+          <button class="nav-link" data-target="scan-center">
+            <span>Centro de Escaneo</span>
+            <small>Gestión de Escaneos</small>
+          </button>
+          <button class="nav-link" data-target="templates">
+            <span>Plantillas</span>
+            <small>Perfiles de Análisis</small>
+          </button>
+          <button class="nav-link" data-target="vulnerabilities">
+            <span>Vulnerabilidades</span>
+            <small>Base de Datos</small>
+          </button>
+          <button class="nav-link" data-target="reports">
+            <span>Reportes</span>
+            <small>Historial y Exportaciones</small>
+          </button>
+          <button class="nav-link" data-target="configuration">
+            <span>Configuración</span>
+            <small>Ajustes del Sistema</small>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="admin-card">
+            <div class="admin-avatar">AD</div>
+            <div>
+              <p class="admin-name">Admin</p>
+              <p class="admin-email">admin@cibersec.pro</p>
+            </div>
+          </div>
+          <button class="primary-button" id="new-scan-btn">➕ Nuevo Escaneo</button>
+        </div>
+      </aside>
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="section-title">Dashboard</h2>
+            <p id="section-subtitle">Resumen ejecutivo de la postura de seguridad</p>
+          </div>
+          <div class="system-status">
+            <div class="status-indicator online"></div>
+            <span>Sistemas Activos: <strong id="active-systems">24</strong></span>
+            <div class="status-divider"></div>
+            <span>Último Escaneo: <strong id="last-scan">Hace 2h 15m</strong></span>
+            <div class="status-divider"></div>
+            <span>Alertas Críticas: <strong id="critical-alerts">5</strong></span>
+          </div>
+        </header>
+
+        <section id="dashboard" class="page active">
+          <div class="grid cards-overview">
+            <article class="card highlight">
+              <header>
+                <h3>Activos Monitorizados</h3>
+                <span class="badge badge-success">+3 nuevos</span>
+              </header>
+              <p class="metric">128</p>
+              <p class="meta">42 Servidores · 68 Estaciones · 18 Dispositivos IoT</p>
+            </article>
+            <article class="card highlight">
+              <header>
+                <h3>Estado de Escaneos</h3>
+                <span class="badge badge-warning">En progreso</span>
+              </header>
+              <p class="metric">7</p>
+              <p class="meta">Escaneos activos en simultáneo</p>
+            </article>
+            <article class="card highlight">
+              <header>
+                <h3>Vulnerabilidades Críticas</h3>
+                <span class="badge badge-danger">Prioridad</span>
+              </header>
+              <p class="metric">12</p>
+              <p class="meta">4 nuevas detectadas en las últimas 24h</p>
+            </article>
+            <article class="card highlight">
+              <header>
+                <h3>Compliance</h3>
+                <span class="badge badge-neutral">Actualizado</span>
+              </header>
+              <p class="metric">87%</p>
+              <p class="meta">Cumplimiento promedio de políticas de seguridad</p>
+            </article>
+          </div>
+
+          <div class="grid two-columns">
+            <section class="card">
+              <header class="card-header">
+                <div>
+                  <h3>Tendencia de Riesgo</h3>
+                  <p>Promedio ponderado por criticidad de los últimos 30 días</p>
+                </div>
+                <button class="ghost-button" data-action="download-risk">⭳ Exportar</button>
+              </header>
+              <div class="chart-placeholder">
+                <div class="chart-line"></div>
+                <div class="chart-points"></div>
+                <p class="chart-caption">Picos de riesgo identificados en los días 7, 16 y 22</p>
+              </div>
+            </section>
+            <section class="card">
+              <header class="card-header">
+                <div>
+                  <h3>Últimos Escaneos Ejecutados</h3>
+                  <p>Detalle de los escaneos completados en las últimas horas</p>
+                </div>
+                <button class="ghost-button" data-action="view-all-scans">Ver todo</button>
+              </header>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>Tipo</th>
+                      <th>Objetivo</th>
+                      <th>Duración</th>
+                      <th>Hallazgos</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-scans-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="scan-center" class="page">
+          <div class="page-header">
+            <div>
+              <h3>Configura y ejecuta escaneos de seguridad multi-plataforma</h3>
+              <p class="muted">Define objetivos, perfiles y opciones avanzadas para una cobertura óptima.</p>
+            </div>
+            <button class="primary-button" id="start-scan-btn">Iniciar Escaneo</button>
+          </div>
+          <div class="grid two-columns">
+            <section class="card">
+              <h3>Configuración de Objetivo</h3>
+              <form id="scan-form" class="form-grid">
+                <label>
+                  Nombre del Escaneo
+                  <input type="text" id="scan-name" placeholder="Auditoría perimetral - sede CDMX" required />
+                </label>
+                <label>
+                  Tipo de Escaneo
+                  <select id="scan-type">
+                    <option>Descubrimiento de red</option>
+                    <option>Evaluación de vulnerabilidades</option>
+                    <option>Escaneo de cumplimiento</option>
+                    <option>Análisis de aplicaciones web</option>
+                  </select>
+                </label>
+                <label>
+                  Objetivos (IPs / Rango)
+                  <input type="text" id="scan-targets" placeholder="192.168.1.1, 192.168.1.0/24" required />
+                </label>
+                <label>
+                  Rango de Puertos
+                  <input type="text" id="scan-ports" placeholder="1-1024, 443, 8080" />
+                </label>
+                <label>
+                  Perfil de Credenciales
+                  <select id="scan-profile">
+                    <option>Perfil administrativo - Windows</option>
+                    <option>Perfil sin credenciales</option>
+                    <option>Perfil DevSecOps</option>
+                    <option>Perfil cumplimiento PCI</option>
+                  </select>
+                </label>
+              </form>
+              <div class="form-footer">
+                <label class="toggle">
+                  <input type="checkbox" id="auto-schedule" checked />
+                  <span></span>
+                  Programar escaneo recurrente
+                </label>
+                <div class="schedule-info">
+                  <span>Siguiente ejecución:</span>
+                  <strong id="next-scan-date">22 Sep 2024 · 02:00 AM</strong>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <h3>Opciones Avanzadas</h3>
+              <div class="options-grid">
+                <label>
+                  Velocidad de Escaneo
+                  <select id="scan-speed">
+                    <option>Normal</option>
+                    <option>Lenta (sigilosa)</option>
+                    <option>Rápida</option>
+                  </select>
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="service-detection" checked />
+                  <span></span>
+                  Detección de Servicios
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="os-detection" checked />
+                  <span></span>
+                  Detección de SO
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="script-engine" checked />
+                  <span></span>
+                  Escaneo con Scripts NSE
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="vuln-scan" checked />
+                  <span></span>
+                  Detección de vulnerabilidades CVE
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="udp-scan" />
+                  <span></span>
+                  Incluir puertos UDP
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="aggressive-timing" />
+                  <span></span>
+                  Modo agresivo
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" id="whitelist-mode" checked />
+                  <span></span>
+                  Solo objetivos autorizados
+                </label>
+              </div>
+              <div class="card info-card">
+                <h4>Perfil seleccionado: Auditoría Completa de Host</h4>
+                <p>
+                  Se ejecutarán 18 comprobaciones, incluyendo identificación de servicios, análisis de vulnerabilidades conocidas y validación de políticas de configuración.
+                </p>
+              </div>
+            </section>
+          </div>
+          <section class="card">
+            <header class="card-header">
+              <div>
+                <h3>Resumen de Recursos</h3>
+                <p>Impacto estimado sobre la red y prioridades recomendadas</p>
+              </div>
+            </header>
+            <div class="resources-grid">
+              <div class="resource-item">
+                <h4>Consumo de Red</h4>
+                <p><strong>38%</strong> del límite definido para la ventana nocturna.</p>
+              </div>
+              <div class="resource-item">
+                <h4>Tiempo Estimado</h4>
+                <p><strong>3h 20m</strong> distribuidos en 4 segmentos concurrentes.</p>
+              </div>
+              <div class="resource-item">
+                <h4>Riesgo Operativo</h4>
+                <p>Se recomienda ejecutar fuera del horario laboral principal.</p>
+              </div>
+              <div class="resource-item">
+                <h4>Integraciones</h4>
+                <p>Resultados sincronizados con SIEM y ServiceNow al completarse.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="templates" class="page">
+          <div class="page-header">
+            <div>
+              <h3>Plantillas de Escaneo</h3>
+              <p class="muted">Configuraciones predefinidas para diferentes tipos de análisis.</p>
+            </div>
+            <button class="primary-button" id="create-template-btn">+ Crear Plantilla</button>
+          </div>
+          <div class="templates-grid" id="templates-grid"></div>
+        </section>
+
+        <section id="vulnerabilities" class="page">
+          <div class="page-header">
+            <div>
+              <h3>Base de Datos de Vulnerabilidades</h3>
+              <p class="muted">Gestiona y monitorea todas las vulnerabilidades detectadas.</p>
+            </div>
+            <button class="ghost-button" data-action="export-vulns">⭳ Exportar</button>
+          </div>
+          <div class="vuln-dashboard">
+            <div class="vuln-summary" id="vuln-summary"></div>
+            <aside class="vuln-sidebar">
+              <div class="card">
+                <h4>Filtros de Búsqueda</h4>
+                <label>
+                  Filtrar por severidad
+                  <select id="severity-filter">
+                    <option value="all">Todas</option>
+                    <option value="critical">Críticas</option>
+                    <option value="high">Altas</option>
+                    <option value="medium">Medias</option>
+                    <option value="low">Bajas</option>
+                  </select>
+                </label>
+                <label>
+                  Estado
+                  <select id="status-filter">
+                    <option value="all">Todos</option>
+                    <option value="open">Abiertas</option>
+                    <option value="in-progress">En progreso</option>
+                    <option value="resolved">Resueltas</option>
+                  </select>
+                </label>
+              </div>
+              <div class="card vuln-hint">
+                <h4>Selecciona una Vulnerabilidad</h4>
+                <p>
+                  Haz clic en cualquier vulnerabilidad de la lista para ver detalles técnicos, mitigar y asignar responsables.
+                </p>
+              </div>
+            </aside>
+          </div>
+          <div class="vuln-layout">
+            <div class="vuln-list card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Severidad</th>
+                    <th>Recurso</th>
+                    <th>CVSS</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="vuln-table-body"></tbody>
+              </table>
+            </div>
+            <aside class="vuln-details card" id="vuln-details">
+              <h4>Detalles de la Vulnerabilidad</h4>
+              <p class="muted">Selecciona una vulnerabilidad para ver la información completa.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section id="reports" class="page">
+          <div class="page-header">
+            <div>
+              <h3>Reportes e Historial</h3>
+              <p class="muted">Exporta informes ejecutivos y técnicos para auditorías.</p>
+            </div>
+            <button class="primary-button" id="generate-report-btn">Generar Reporte</button>
+          </div>
+          <div class="grid two-columns">
+            <section class="card">
+              <h3>Reportes Programados</h3>
+              <ul class="timeline" id="reports-timeline"></ul>
+            </section>
+            <section class="card">
+              <h3>Distribución de Entregables</h3>
+              <div class="distribution-grid" id="distribution-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="configuration" class="page">
+          <div class="page-header">
+            <div>
+              <h3>Configuración del Sistema</h3>
+              <p class="muted">Personaliza CyberSec Pro según tus necesidades.</p>
+            </div>
+            <div class="config-actions">
+              <button class="ghost-button" id="reset-config-btn">Restablecer</button>
+              <button class="primary-button" id="save-config-btn">Guardar Cambios</button>
+            </div>
+          </div>
+          <div class="config-tabs">
+            <button class="config-tab active" data-config="general">General</button>
+            <button class="config-tab" data-config="security">Seguridad</button>
+            <button class="config-tab" data-config="scans">Escaneo</button>
+            <button class="config-tab" data-config="alerts">Alertas</button>
+            <button class="config-tab" data-config="integrations">Integraciones</button>
+          </div>
+          <div class="config-panels">
+            <div class="config-panel active" id="config-general">
+              <div class="grid two-columns">
+                <label>
+                  Nombre de la Organización
+                  <input type="text" value="Empresa Ejemplo S.A." />
+                </label>
+                <label>
+                  Email del Administrador
+                  <input type="email" value="admin@empresa.com" />
+                </label>
+                <label>
+                  Zona Horaria
+                  <select>
+                    <option>México (GMT-6)</option>
+                    <option>Argentina (GMT-3)</option>
+                    <option>España (GMT+1)</option>
+                  </select>
+                </label>
+                <label>
+                  Idioma
+                  <select>
+                    <option>Español</option>
+                    <option>Inglés</option>
+                    <option>Portugués</option>
+                  </select>
+                </label>
+              </div>
+              <div class="card info-card">
+                <h4>Preferencias del Sistema</h4>
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  Modo Oscuro por Defecto
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  Actualizaciones Automáticas
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                  Enviar Reporte Semanal
+                </label>
+              </div>
+            </div>
+            <div class="config-panel" id="config-security">
+              <div class="grid two-columns">
+                <label>
+                  Política de Contraseñas
+                  <select>
+                    <option>Alta (12 caracteres, MFA)</option>
+                    <option>Media (8 caracteres, rotación 90 días)</option>
+                    <option>Básica (6 caracteres)</option>
+                  </select>
+                </label>
+                <label>
+                  Retención de Logs
+                  <select>
+                    <option>180 días</option>
+                    <option>90 días</option>
+                    <option>365 días</option>
+                  </select>
+                </label>
+                <label>
+                  Autenticación Multifactor
+                  <select>
+                    <option>Obligatoria</option>
+                    <option>Opcional</option>
+                    <option>Desactivada</option>
+                  </select>
+                </label>
+                <label>
+                  Bloqueo Automático
+                  <select>
+                    <option>5 intentos</option>
+                    <option>3 intentos</option>
+                    <option>Desactivado</option>
+                  </select>
+                </label>
+              </div>
+              <div class="card info-card">
+                <h4>Alertas Inteligentes</h4>
+                <p>Prioriza vulnerabilidades explotables públicamente y con exploit conocido.</p>
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  Activar correlación con MITRE ATT&CK
+                </label>
+              </div>
+            </div>
+            <div class="config-panel" id="config-scans">
+              <div class="grid two-columns">
+                <label>
+                  Ventana de Escaneo Predeterminada
+                  <select>
+                    <option>22:00 - 04:00</option>
+                    <option>00:00 - 06:00</option>
+                    <option>Horario laboral</option>
+                  </select>
+                </label>
+                <label>
+                  Nivel de Profundidad
+                  <select>
+                    <option>Balanceado</option>
+                    <option>Exploración rápida</option>
+                    <option>Profundo</option>
+                  </select>
+                </label>
+                <label>
+                  Uso de Scripts Personalizados
+                  <select>
+                    <option>Habilitado</option>
+                    <option>Restringido</option>
+                    <option>Deshabilitado</option>
+                  </select>
+                </label>
+                <label>
+                  Reintentos Automáticos
+                  <select>
+                    <option>2 veces</option>
+                    <option>1 vez</option>
+                    <option>Sin reintentos</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="config-panel" id="config-alerts">
+              <div class="grid two-columns">
+                <label>
+                  Canal Principal
+                  <select>
+                    <option>Correo electrónico</option>
+                    <option>Slack</option>
+                    <option>Microsoft Teams</option>
+                  </select>
+                </label>
+                <label>
+                  Escalamiento Crítico
+                  <select>
+                    <option>Inmediato</option>
+                    <option>15 minutos</option>
+                    <option>1 hora</option>
+                  </select>
+                </label>
+                <label>
+                  Limite de Alertas por Hora
+                  <input type="number" value="20" />
+                </label>
+                <label>
+                  Alertas de Cumplimiento
+                  <select>
+                    <option>PCI-DSS</option>
+                    <option>ISO 27001</option>
+                    <option>SOX</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="config-panel" id="config-integrations">
+              <div class="integrations-grid">
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  SIEM - Splunk Enterprise
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  ServiceNow - Gestión de Incidentes
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                  Jira Service Management
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                  PagerDuty On-Call
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" checked />
+                  <span></span>
+                  Azure Sentinel
+                </label>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                  AWS Security Hub
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
